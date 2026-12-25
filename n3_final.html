@@ -1,3 +1,10 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N3 建設日本語 学習アプリ｜RC Haus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
 <style>
 :root {
   --primary: #1a1a2e;
@@ -197,18 +204,18 @@ body {
 /* ===== PROGRESS ===== */
 .pbar {
   height: 4px;
-  background: var(--bg);
+  background: #e8e6e1;
   border-radius: 2px;
   margin-bottom: 1.25rem;
   overflow: hidden;
 }
 .pfill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--accent2));
+  background: linear-gradient(90deg, #1a1a2e, #7fb3c8);
   border-radius: 2px;
   transition: width 0.4s ease;
 }
-.prog-text { font-size: 11px; color: var(--text3); margin-bottom: 5px; text-align: right; }
+.prog-text { font-size: 11px; color: #9a9ab0; margin-bottom: 5px; text-align: right; }
 
 /* ===== QUESTION CARD ===== */
 .q-card {
@@ -382,8 +389,27 @@ body {
 .q-text-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .conv-bubble-row { display: flex; align-items: flex-start; gap: 6px; }
 
-</style>
 
+.lang-bar{display:flex;gap:8px;margin-bottom:12px}
+.lang-bar button{flex:1;min-height:44px;font-size:15px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text2);cursor:pointer;font-family:inherit}
+.lang-bar button.active{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700}
+.tr,.conv-uz,.tr-in,.q-uz,.q-mean,[lang=ne]{font-family:'Noto Sans Devanagari','Noto Sans JP',sans-serif}
+.q-uz,.tr{font-style:normal}
+.tr{color:#1a6e80;font-size:14px;line-height:1.7;margin-top:6px}
+.tr-in{font-size:13px;font-weight:400;opacity:.85;margin-top:4px;line-height:1.6}
+.conv-uz{font-size:14px;line-height:1.6;align-self:flex-start}
+.conv-bubble,.conv-choice,.qbox{font-size:15px}.doc-text{font-size:15px}.choice .cj{font-size:15px;line-height:1.5;font-family:'Noto Sans JP','Noto Sans Devanagari',sans-serif}
+.q-uz,.q-ex{font-size:14px;line-height:1.7}
+.fb{line-height:1.7}.fb-say{color:var(--text);margin-top:4px;font-size:15px}.fb-jp{margin-top:4px}
+.picked{font-size:14px;font-weight:700;color:var(--green);margin:-2px 0 10px 4px}
+.btn,.tab{min-height:44px}.mode-tab{min-height:38px;font-size:14px}.spk-btn{width:34px;height:34px}
+#r-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#r-trans{white-space:pre-line;font-size:14px;line-height:1.8;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:#1a6e80;font-family:'Noto Sans Devanagari','Noto Sans JP',sans-serif}
+.mdoc summary{cursor:pointer;font-weight:700;margin:8px 0}
+@media(max-width:480px){.tab{padding-left:2px;padding-right:2px;font-size:13px}.hero{padding:1.4rem 1rem 1.2rem}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
 <div class="hero">
   <div class="hero-badge">RC Haus Japanese</div>
   <h1>N3 <span>建設日本語</span><br>学習アプリ</h1>
@@ -397,6 +423,7 @@ body {
 </div>
 
 <div class="main">
+  <div class="lang-bar"><button id="lg-ne" lang="ne" onclick="setLang('ne')">नेपाली</button><button id="lg-uz" onclick="setLang('uz')">O'zbekcha</button></div>
   <div class="tabs">
     <button class="tab active" onclick="switchTab('vocab')">単語</button>
     <button class="tab" onclick="switchTab('grammar')">文法</button>
@@ -508,7 +535,7 @@ body {
     <div class="screen" id="r-quiz">
       <div class="quiz-header"><span id="r-title" class="badge badge-blue">指示書</span><button class="btn-back" onclick="rHome()">← 戻る</button></div>
       <div class="pbar"><div class="pfill" id="r-bar" style="width:0%"></div></div>
-      <div class="q-card" style="margin-bottom:10px"><div class="doc-title" id="r-doc-title"></div><div class="doc-text" id="r-text"></div></div>
+      <div class="q-card" style="margin-bottom:10px"><div id="r-tools"></div><div class="doc-title" id="r-doc-title"></div><div class="doc-text" id="r-text"></div><div id="r-trans" lang="ne" style="display:none"></div></div>
       <div id="r-qs"></div>
       <div style="display:none" id="r-nxt"><button class="btn btn-primary" onclick="rNext()">次の問題 →</button></div>
       <div style="display:none" id="r-done"><button class="btn btn-primary" onclick="rResult()">結果を見る</button></div>
@@ -524,13 +551,13 @@ body {
     <div class="screen active" id="m-home">
       <div class="q-card" style="margin-bottom:1rem">
         <div style="font-size:15px;font-weight:700;margin-bottom:8px">N3 建設業 総合テスト</div>
-        <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">語彙・文法・読解からランダム出題。<br>全20問。毎回問題が変わります。<br><span style="color:#1a6e80">Umumiy test: lug'at, grammatika, o'qish — 20 savol.</span></div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">語彙・文法・読解からランダム出題。<br>全20問。毎回問題が変わります。<br><span id="mock-tr" style="color:#1a6e80"></span></div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
           <div class="mock-stat"><div class="mock-stat-n">8問</div><div class="mock-stat-d">語彙</div></div>
           <div class="mock-stat"><div class="mock-stat-n">8問</div><div class="mock-stat-d">文法</div></div>
           <div class="mock-stat"><div class="mock-stat-n">4問</div><div class="mock-stat-d">読解</div></div>
         </div>
-        <button class="btn btn-primary" onclick="mStart()" style="width:100%;padding:12px">テスト開始 — Testni boshlash</button>
+        <button id="mock-start" class="btn btn-primary" onclick="mStart()" style="width:100%;padding:12px"></button>
       </div>
     </div>
     <div class="screen" id="m-quiz">
@@ -553,7 +580,10 @@ body {
   </div>
 </div>
 
+
 <script>
+
+const NP_TRANS = {"配筋": "रड बिछाउनु", "型枠": "साँचो (ढाँचा)", "打設": "कंक्रिट खन्याउनु", "養生": "हेरचाह गर्नु", "かぶり厚": "ढक्कन मोटाई", "スペーサー": "स्पेसर", "墨出し": "रेखांकन", "足場": "मचान", "ジャンカ": "कंक्रिट दोष", "脱型": "साँचो हटाउनु", "立ち上がり": "माथिल्लो भाग", "均し": "समतल पार्नु", "立入禁止": "प्रवेश निषेध", "KY活動": "खतरा विश्लेषण", "ヒヤリハット": "नजिकको दुर्घटना", "是正指示": "सुधार निर्देशन", "安全帯": "सुरक्षा पेटी", "指差し確認": "औंला देखाई जाँच", "開口部": "खुला छिद्र", "吊り荷": "झुण्डिएको भार", "墜落防止": "खस्न रोक्नु", "保護具": "सुरक्षा उपकरण", "火気厳禁": "आगो निषेध", "新規入場者教育": "नयाँ प्रवेशकर्ता तालिम", "施工図": "निर्माण नक्सा", "工程表": "कार्य तालिका", "バイブレーター": "भाइब्रेटर", "スランプ試験": "स्लम्प परीक्षण", "セパレーター": "विभाजक बोल्ट", "解体": "भत्काउनु", "養生期間": "हेरचाह अवधि", "配合設計": "मिश्रण डिजाइन", "検尺": "नाप जाँच", "圧接": "प्रेस जोडाई", "施工記録": "निर्माण रेकर्ड", "立会い検査": "संयुक्त निरीक्षण", "進捗報告": "प्रगति रिपोर्ट", "不具合": "दोष", "誤差": "त्रुटि", "手戻り": "पुन: काम", "承認": "स्वीकृति", "指摘事項": "देखाइएका कमजोरी", "完了報告": "पूर्णता रिपोर्ट", "変更指示": "परिवर्तन निर्देशन", "工期遅延": "म्याद ढिलाई", "是正完了": "सुधार पूरा", "施工管理": "निर्माण व्यवस्थापन", "品質管理": "गुणस्तर नियन्त्रण", "工程管理": "प्रक्रिया व्यवस्थापन", "発注": "अर्डर गर्नु", "搬入": "सामग्री भित्र्याउनु", "仮設": "अस्थायी संरचना", "竣工": "निर्माण सम्पन्न", "引き渡し": "हस्तान्तरण", "瑕疵担保": "दोष जमानत", "協力会社": "सहयोगी कम्पनी", "原価管理": "लागत नियन्त्रण", "安全管理": "सुरक्षा व्यवस्थापन", "朝礼": "बिहानको बैठक", "打ち合わせ": "बैठक", "工程会議": "कार्य बैठक", "作業計画書": "कार्य योजना कागज", "届け出": "सूचना", "元請け": "मुख्य ठेकेदार", "下請け": "उप-ठेकेदार", "作業員名簿": "कामदार सूची", "工事日報": "दैनिक निर्माण रिपोर्ट", "安全パトロール": "सुरक्षा गस्ती", "施工体制台帳": "निर्माण संगठन जर्नल", "安全朝礼": "सुरक्षा बैठक"};
 
 function speak(text, btn, lang) {
   if (!window.speechSynthesis) return;
@@ -561,16 +591,18 @@ function speak(text, btn, lang) {
   if (btn && btn.classList.contains('playing')) { btn.classList.remove('playing'); return; }
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = lang || 'ja-JP';
-  utter.rate = lang === 'uz-UZ' ? 0.85 : 0.9;
+  utter.rate = (lang === 'uz-UZ' || lang === 'ne-NP') ? 0.85 : 0.9;
   if (btn) { btn.classList.add('playing'); utter.onend = () => btn.classList.remove('playing'); utter.onerror = () => btn.classList.remove('playing'); }
   window.speechSynthesis.speak(utter);
 }
 function mkSpk(text, lang) {
   const btn = document.createElement('button');
   btn.className = 'spk-btn';
-  btn.innerHTML = lang === 'uz-UZ' ? 'UZ&#9654;' : '&#9654;';
-  btn.title = lang === 'uz-UZ' ? 'Ovozni tinglang' : '音声を聞く';
-  if (lang === 'uz-UZ') btn.style.cssText = 'font-size:10px;width:auto;padding:0 6px;border-radius:10px;';
+  const labels = {'uz-UZ':'UZ&#9654;','ne-NP':'NP&#9654;'};
+  const titles = {'uz-UZ':'Ovozni tinglang','ne-NP':'सुन्नुस्'};
+  btn.innerHTML = labels[lang] || '&#9654;';
+  btn.title = titles[lang] || '音声を聞く';
+  if (lang && lang !== 'ja-JP') btn.style.cssText = 'font-size:10px;width:auto;padding:0 6px;border-radius:10px;';
   btn.onclick = (e) => { e.stopPropagation(); speak(text, btn, lang); };
   return btn;
 }
@@ -579,6 +611,14 @@ function mkSpkPair(jpText, uzText) {
   wrap.style.cssText = 'display:inline-flex;gap:4px;align-items:center;margin-left:4px;vertical-align:middle;';
   wrap.appendChild(mkSpk(jpText, 'ja-JP'));
   if (uzText) wrap.appendChild(mkSpk(uzText, 'uz-UZ'));
+  return wrap;
+}
+function mkSpk3(jpText, uzText, npText) {
+  const wrap = document.createElement('span');
+  wrap.style.cssText = 'display:inline-flex;gap:4px;align-items:center;margin-left:4px;vertical-align:middle;';
+  wrap.appendChild(mkSpk(jpText, 'ja-JP'));
+  if (uzText) wrap.appendChild(mkSpk(uzText, 'uz-UZ'));
+  if (npText) wrap.appendChild(mkSpk(npText, 'ne-NP'));
   return wrap;
 }
 const VD={structure:[{jp:'配筋',read:'はいきん',uz:'Armatura joylash',cat:'RC造',ex:'壁の配筋が図面通りになっているか確認してください。'},{jp:'型枠',read:'かたわく',uz:'Qolip',cat:'RC造',ex:'型枠を組む前に剥離剤を塗ってください。'},{jp:'打設',read:'だせつ',uz:'Beton quyish',cat:'RC造',ex:'明日の午前中にコンクリートの打設を行います。'},{jp:'養生',read:'ようじょう',uz:'Parvarishlash',cat:'RC造',ex:'打設後24時間は養生シートを外さないでください。'},{jp:'かぶり厚',read:'かぶりあつ',uz:'Himoya qatlam qalinligi',cat:'RC造',ex:'かぶり厚が足りないと鉄筋が錆びる原因になります。'},{jp:'スペーサー',read:'すぺーさー',uz:'Sperser',cat:'RC造',ex:'スペーサーを使って鉄筋の間隔を正しく保ってください。'},{jp:'墨出し',read:'すみだし',uz:'Razmetka',cat:'RC造',ex:'墨出しが終わったら監督に報告してください。'},{jp:'足場',read:'あしば',uz:'Les (qozon)',cat:'RC造',ex:'足場を解体する前に全員退避してください。'},{jp:'ジャンカ',read:'じゃんか',uz:'Beton nuqsoni',cat:'RC造',ex:'型枠を外したらジャンカがないか確認してください。'},{jp:'脱型',read:'だっけい',uz:'Qolipni olib tashlash',cat:'RC造',ex:'コンクリートが固まってから脱型してください。'},{jp:'立ち上がり',read:'たちあがり',uz:'Devor ustki qismi',cat:'RC造',ex:'今日は3階の立ち上がりのコンクリートを打ちます。'},{jp:'均し',read:'ならし',uz:'Tekislash',cat:'RC造',ex:'打設後すぐにコンクリートの表面を均してください。'}],safety:[{jp:'立入禁止',read:'たちいりきんし',uz:'Kirish taqiqlangan',cat:'安全',ex:'クレーン作業中は吊り荷の下は立入禁止です。'},{jp:'KY活動',read:'けーわいかつどう',uz:'Xavf tahlili',cat:'安全',ex:'作業前にKY活動を行って危険箇所を確認します。'},{jp:'ヒヤリハット',read:'ひやりはっと',uz:'Deyarli hodisa',cat:'安全',ex:'小さなヒヤリハットも必ず報告してください。'},{jp:'是正指示',read:'ぜせいしじ',uz:"Tuzatish ko'rsatmasi",cat:'安全',ex:'監督から是正指示を受けたらすぐに対応してください。'},{jp:'安全帯',read:'あんぜんたい',uz:'Xavfsizlik kamari',cat:'安全',ex:'2メートル以上の高さでは必ず安全帯を着用してください。'},{jp:'指差し確認',read:'ゆびさしかくにん',uz:"Ko'rsatib tekshirish",cat:'安全',ex:'重機を動かす前に指差し確認を行ってください。'},{jp:'開口部',read:'かいこうぶ',uz:'Ochiq teshik',cat:'安全',ex:'開口部には必ず養生カバーをしてください。'},{jp:'吊り荷',read:'つりに',uz:'Osma yuk',cat:'安全',ex:'吊り荷の下には絶対に入らないでください。'},{jp:'墜落防止',read:'ついらくぼうし',uz:'Yiqilishdan saqlash',cat:'安全',ex:'墜落防止のためにネットを張ってください。'},{jp:'保護具',read:'ほごぐ',uz:'Himoya vositalari',cat:'安全',ex:'溶接作業では適切な保護具を着用してください。'},{jp:'火気厳禁',read:'かきげんきん',uz:'Olov taqiqlangan',cat:'安全',ex:'生コン養生中は周囲の火気厳禁を徹底してください。'},{jp:'新規入場者教育',read:'しんきにゅうじょうしゃきょういく',uz:"Yangi kiruvchilar ta'limi",cat:'安全',ex:'現場に初めて入る人は必ず新規入場者教育を受けてください。'}],process:[{jp:'施工図',read:'せこうず',uz:'Qurilish chizmasi',cat:'工程',ex:'施工図を見て型枠の寸法を確認してください。'},{jp:'工程表',read:'こうていひょう',uz:'Ish jadvali',cat:'工程',ex:'工程表が変わったので明日の朝礼で説明します。'},{jp:'バイブレーター',read:'ばいぶれーたー',uz:'Vibrator',cat:'工程',ex:'バイブレーターをかけながら生コンを均一に流してください。'},{jp:'スランプ試験',read:'すらんぷしけん',uz:'Slamp sinovi',cat:'工程',ex:'生コン車が来たらすぐにスランプ試験を行ってください。'},{jp:'セパレーター',read:'せぱれーたー',uz:'Ajratgich bolt',cat:'工程',ex:'セパレーターの間隔が図面と合っているか確認してください。'},{jp:'解体',read:'かいたい',uz:'Demontaj',cat:'工程',ex:'足場の解体は必ず届け出てから行ってください。'},{jp:'養生期間',read:'ようじょうきかん',uz:'Parvarish muddati',cat:'工程',ex:'養生期間中は振動を与えないようにしてください。'},{jp:'配合設計',read:'はいごうせっけい',uz:'Beton aralashmasi dizayni',cat:'工程',ex:'配合設計に従って正しい割合でコンクリートを作ってください。'},{jp:'検尺',read:'けんじゃく',uz:"O'lchash tekshiruvi",cat:'工程',ex:'配筋が終わったら検尺して寸法を確認してください。'},{jp:'圧接',read:'あっせつ',uz:'Pressli ulanish',cat:'工程',ex:'圧接した鉄筋は必ず検査を受けてください。'},{jp:'施工記録',read:'せこうきろく',uz:'Qurilish qaydlari',cat:'工程',ex:'コンクリートを打つ前に施工記録の写真を撮ってください。'},{jp:'立会い検査',read:'たちあいけんさ',uz:'Birgalikda tekshirish',cat:'工程',ex:'明日の10時に立会い検査があります。'}],report:[{jp:'進捗報告',read:'しんちょくほうこく',uz:'Jarayon hisoboti',cat:'報告',ex:'毎日17時に監督へ進捗報告をしてください。'},{jp:'不具合',read:'ふぐあい',uz:'Nuqson',cat:'報告',ex:'不具合を見つけたらすぐに写真を撮って報告してください。'},{jp:'誤差',read:'ごさ',uz:"O'lchov xatoligi",cat:'報告',ex:'図面と5ミリの誤差があるので確認をお願いします。'},{jp:'手戻り',read:'てもどり',uz:'Qayta ishlash',cat:'報告',ex:'手戻りが発生したので工程が1日遅れます。'},{jp:'承認',read:'しょうにん',uz:'Tasdiqlash',cat:'報告',ex:'型枠の組み立てが終わったので承認をお願いします。'},{jp:'指摘事項',read:'してきじこう',uz:"Ko'rsatilgan kamchiliklar",cat:'報告',ex:'昨日の指摘事項はすべて対応しました。'},{jp:'完了報告',read:'かんりょうほうこく',uz:'Tugatilganlik hisoboti',cat:'報告',ex:'配筋の完了報告を監督に提出してください。'},{jp:'変更指示',read:'へんこうしじ',uz:"O'zgartirish ko'rsatmasi",cat:'報告',ex:'変更指示が出たので図面を修正してください。'},{jp:'工期遅延',read:'こうきちえん',uz:'Muddat kechikishi',cat:'報告',ex:'雨が続いて工期遅延が発生しています。'},{jp:'是正完了',read:'ぜせいかんりょう',uz:'Tuzatish tugallandi',cat:'報告',ex:'指摘を受けた箇所の是正完了を報告します。'},{jp:'施工記録',read:'せこうきろく',uz:'Qurilish qaydlari',cat:'報告',ex:'施工記録を写真付きで提出してください。'},{jp:'立会い検査',read:'たちあいけんさ',uz:'Birgalikda tekshirish',cat:'報告',ex:'明日の立会い検査に立ち会ってください。'}],n3advanced:[{jp:'施工管理',read:'せこうかんり',uz:'Qurilish boshqaruvi',cat:'N3',ex:'施工管理の責任者は毎日工程を確認してください。'},{jp:'品質管理',read:'ひんしつかんり',uz:'Sifat nazorati',cat:'N3',ex:'品質管理のために毎回スランプ試験を実施してください。'},{jp:'工程管理',read:'こうていかんり',uz:'Jarayon boshqaruvi',cat:'N3',ex:'工程管理がうまくいけば工期内に完成できます。'},{jp:'発注',read:'はっちゅう',uz:'Buyurtma berish',cat:'N3',ex:'生コンの発注は打設3日前までに行ってください。'},{jp:'搬入',read:'はんにゅう',uz:'Keltirib kirish',cat:'N3',ex:'鉄筋の搬入は明日の朝8時を予定しています。'},{jp:'仮設',read:'かせつ',uz:'Vaqtinchalik qurilma',cat:'N3',ex:'仮設の電源を工事前に確保してください。'},{jp:'竣工',read:'しゅんこう',uz:'Qurilish yakunlanishi',cat:'N3',ex:'竣工は来月末を予定しています。'},{jp:'引き渡し',read:'ひきわたし',uz:'Topshirish',cat:'N3',ex:'引き渡し前に最終検査を行います。'},{jp:'瑕疵担保',read:'かしたんぽ',uz:'Nuqson kafolati',cat:'N3',ex:'引き渡し後2年間は瑕疵担保責任があります。'},{jp:'協力会社',read:'きょうりょくがいしゃ',uz:'Hamkor kompaniya',cat:'N3',ex:'協力会社との打ち合わせは週1回行います。'},{jp:'原価管理',read:'げんかかんり',uz:'Xarajat nazorati',cat:'N3',ex:'材料の無駄を減らして原価管理を徹底してください。'},{jp:'安全管理',read:'あんぜんかんり',uz:'Xavfsizlik boshqaruvi',cat:'N3',ex:'安全管理の観点から作業前点検を徹底してください。'}],site_manage:[{jp:'朝礼',read:'ちょうれい',uz:"Ertabki yig'ilish",cat:'管理',ex:'毎朝8時に朝礼を行います。'},{jp:'打ち合わせ',read:'うちあわせ',uz:'Kengash',cat:'管理',ex:'週1回、全体の打ち合わせがあります。'},{jp:'工程会議',read:'こうていかいぎ',uz:"Jadval yig'ilishi",cat:'管理',ex:'工程会議で来週の作業内容を確認します。'},{jp:'作業計画書',read:'さぎょうけいかくしょ',uz:'Ish rejasi hujjati',cat:'管理',ex:'新しい作業を始める前に作業計画書を提出してください。'},{jp:'届け出',read:'とどけで',uz:'Bildirishnoma',cat:'管理',ex:'足場の解体は事前に届け出が必要です。'},{jp:'元請け',read:'もとうけ',uz:'Bosh pudratchi',cat:'管理',ex:'元請けから変更指示が来たらすぐに対応します。'},{jp:'下請け',read:'したうけ',uz:'Quyi pudratchi',cat:'管理',ex:'下請けの作業員も安全教育を受ける必要があります。'},{jp:'作業員名簿',read:'さぎょういんめいぼ',uz:"Ishchilar ro'yxati",cat:'管理',ex:'新しい作業員が入ったら作業員名簿を更新してください。'},{jp:'工事日報',read:'こうじにっぽう',uz:'Kunlik qurilish hisoboti',cat:'管理',ex:'毎日終業時に工事日報を記入してください。'},{jp:'安全パトロール',read:'あんぜんぱとろーる',uz:'Xavfsizlik aylanib tekshiruvi',cat:'管理',ex:'週1回安全パトロールを実施します。'},{jp:'施工体制台帳',read:'せこうたいせいだいちょう',uz:'Qurilish tashkiloti jurnali',cat:'管理',ex:'施工体制台帳は現場に備え付けてください。'},{jp:'安全朝礼',read:'あんぜんちょうれい',uz:"Xavfsizlik yig'ilishi",cat:'管理',ex:'安全朝礼では今日の危険作業を全員で確認します。'}]};
@@ -594,10 +634,26 @@ let vCat='',vW=[],vI=0,vS=0,vM='jp';
 function vHome(){showSub('vocab','v-home');}
 function vStart(cat){vCat=cat;vM='jp';const ws=[...VD[cat]];sh(ws);vW=ws.slice(0,10);vI=0;vS=0;document.getElementById('v-title').textContent=VCBT[cat];document.getElementById('v-title').className='badge '+(VCBN[cat]||'badge-blue');document.querySelectorAll('.mode-tab').forEach(b=>b.classList.remove('active'));document.getElementById('vm-jp').classList.add('active');showSub('vocab','v-quiz');vR();}
 function vSetMode(m){vM=m;vI=0;vS=0;document.querySelectorAll('.mode-tab').forEach(b=>b.classList.remove('active'));document.getElementById('vm-'+m).classList.add('active');vR();}
-function vR(){const w=vW[vI];document.getElementById('v-bar').style.width=Math.round(((vI+1)/vW.length)*100)+'%';document.getElementById('v-prog').textContent=(vI+1)+'/'+vW.length;document.getElementById('v-fb').style.display='none';document.getElementById('v-nxt').style.display='none';if(vM==='jp'){document.getElementById('v-q').textContent=w.jp;document.getElementById('v-read').textContent=w.read;document.getElementById('v-hint').style.display='none';(function(){const el=document.getElementById('v-ex');el.innerHTML='';el.appendChild(document.createTextNode(w.ex));el.appendChild(mkSpk(w.ex,'ja-JP'));})();vRC(w,'uz');}else if(vM==='uz'){document.getElementById('v-q').textContent=w.uz;document.getElementById('v-read').textContent='';document.getElementById('v-hint').style.display='none';(function(){const el=document.getElementById('v-ex');el.innerHTML='';el.appendChild(document.createTextNode(w.ex));el.appendChild(mkSpk(w.ex,'ja-JP'));})();vRC(w,'jp');}else{const f=w.ex.replace(w.jp,'＿＿＿');document.getElementById('v-q').textContent=f;document.getElementById('v-read').textContent='';document.getElementById('v-hint').style.display='block';document.getElementById('v-hint').textContent='ヒント: '+w.uz;document.getElementById('v-ex').textContent='';vRC(w,'jp');}}
+function vR(){const w=vW[vI];document.getElementById('v-bar').style.width=Math.round(((vI+1)/vW.length)*100)+'%';document.getElementById('v-prog').textContent=(vI+1)+'/'+vW.length;document.getElementById('v-fb').style.display='none';document.getElementById('v-nxt').style.display='none';const npText=NP_TRANS[w.jp]||'';
+if(vM==='jp'){
+  const qEl=document.getElementById('v-q');qEl.innerHTML='';const s=document.createElement('span');s.textContent=w.jp;qEl.appendChild(s);qEl.appendChild(mkSpk(w.jp,'ja-JP'));
+  document.getElementById('v-read').textContent=w.read;
+  const hint=document.getElementById('v-hint');hint.style.display='block';hint.innerHTML='';hint.appendChild(document.createTextNode('Uz: '+w.uz+' '));hint.appendChild(mkSpk(w.uz,'uz-UZ'));if(npText){hint.appendChild(document.createTextNode(' | NP: '+npText+' '));hint.appendChild(mkSpk(npText,'ne-NP'));}
+  (function(){const el=document.getElementById('v-ex');el.innerHTML='';el.appendChild(document.createTextNode(w.ex));el.appendChild(mkSpk(w.ex,'ja-JP'));})();
+  vRC(w,'uz');
+}else if(vM==='uz'){
+  document.getElementById('v-q').textContent=w.uz;document.getElementById('v-read').textContent='';
+  const hint=document.getElementById('v-hint');hint.style.display='block';hint.innerHTML='';hint.appendChild(document.createTextNode('JP: '+w.jp+' '));hint.appendChild(mkSpk(w.jp,'ja-JP'));if(npText){hint.appendChild(document.createTextNode(' | NP: '+npText+' '));hint.appendChild(mkSpk(npText,'ne-NP'));}
+  (function(){const el=document.getElementById('v-ex');el.innerHTML='';el.appendChild(document.createTextNode(w.ex));el.appendChild(mkSpk(w.ex,'ja-JP'));})();
+  vRC(w,'jp');
+}else{
+  const f=w.ex.replace(w.jp,'＿＿＿');document.getElementById('v-q').textContent=f;document.getElementById('v-read').textContent='';
+  const hint=document.getElementById('v-hint');hint.style.display='block';hint.innerHTML='';hint.appendChild(document.createTextNode('Uz: '+w.uz+' '));hint.appendChild(mkSpk(w.uz,'uz-UZ'));if(npText){hint.appendChild(document.createTextNode(' | NP: '+npText+' '));hint.appendChild(mkSpk(npText,'ne-NP'));}
+  document.getElementById('v-ex').textContent='';vRC(w,'jp');
+}}
 function vRC(w,k){const p=VD[vCat].filter(v=>v.jp!==w.jp);sh(p);const all=[w,...p.slice(0,3)];sh(all);const b=document.getElementById('v-choices');b.innerHTML='';all.forEach(item=>{const btn=document.createElement('button');btn.className='choice';const main=k==='uz'?item.uz:item.jp;const sub=k==='uz'?item.jp:item.uz;btn.innerHTML='<div class="cj">'+main+'</div><div class="cu">'+sub+'</div>';btn.onclick=()=>vCk(btn,item.jp===w.jp,w);b.appendChild(btn);});}
 function vCk(btn,ok,w){document.querySelectorAll('#v-choices .choice').forEach(b=>b.disabled=true);const fb=document.getElementById('v-fb');if(ok){btn.classList.add('correct');vS++;fb.className='fb ok';fb.innerHTML='<strong>正解！ To\'g\'ri!</strong>　'+w.jp+' ('+w.read+') = '+w.uz;
-    fb.appendChild(mkSpkPair(w.jp+'. '+w.ex, w.uz));}else{btn.classList.add('wrong');fb.className='fb ng';fb.innerHTML='<strong>不正解。</strong>　正解：「'+w.jp+'」= '+w.uz;document.querySelectorAll('#v-choices .choice').forEach(b=>{if(b.querySelector('.cj').textContent===w.jp||b.querySelector('.cj').textContent===w.uz)b.classList.add('correct');});}fb.style.display='block';document.getElementById('v-nxt').style.display='block';}
+    fb.appendChild(mkSpk3(w.jp+'. '+w.ex, w.uz, NP_TRANS[w.jp]||''));}else{btn.classList.add('wrong');fb.className='fb ng';fb.innerHTML='<strong>不正解。</strong>　正解：「'+w.jp+'」= '+w.uz;document.querySelectorAll('#v-choices .choice').forEach(b=>{if(b.querySelector('.cj').textContent===w.jp||b.querySelector('.cj').textContent===w.uz)b.classList.add('correct');});}fb.style.display='block';document.getElementById('v-nxt').style.display='block';}
 function vNext(){vI++;if(vI>=vW.length){vRes();}else{vR();}}
 function vRetry(){vStart(vCat);}
 function vRes(){const tot=vW.length,pct=Math.round(vS/tot*100);document.getElementById('v-rscore').textContent=vS+'/'+tot;document.getElementById('v-rok').textContent=vS;document.getElementById('v-rng').textContent=tot-vS;document.getElementById('v-rpct').textContent=pct+'%';document.getElementById('v-rmsg').textContent=pct>=90?"すばらしい！ Ajoyib!":pct>=70?"よくできました！ Yaxshi!":pct>=50?"もう少し練習を。":"基礎から復習しましょう。";showSub('vocab','v-result');}
@@ -636,5 +692,253 @@ function mRC(choices,ansT,explain,type){const b=document.getElementById('m-choic
 function mCk(btn,ok,ansT,explain,type){document.querySelectorAll('#m-choices .choice').forEach(b=>b.disabled=true);const fb=document.getElementById('m-fb');if(ok){btn.classList.add('correct');mS++;if(type==='vocab')mVS++;else if(type==='grammar')mGS++;else mRS++;fb.className='fb ok';fb.innerHTML='<strong>正解！ To\'g\'ri!</strong>　'+explain;}else{btn.classList.add('wrong');fb.className='fb ng';fb.innerHTML='<strong>不正解。</strong>　正解：「'+ansT+'」<br>'+explain;document.querySelectorAll('#m-choices .choice').forEach(b=>{if(b.querySelector('.cj').textContent===ansT)b.classList.add('correct');});}fb.style.display='block';document.getElementById('m-nxt').style.display='block';}
 function mNext(){mI++;if(mI>=mQs.length){mRes();}else{mR();}}
 function mRes(){const tot=mQs.length,pct=Math.round(mS/tot*100);document.getElementById('m-rscore').textContent=mS+'/'+tot;document.getElementById('m-rok').textContent=mS;document.getElementById('m-rng').textContent=tot-mS;document.getElementById('m-rpct').textContent=pct+'%';document.getElementById('m-rmsg').textContent=pct>=80?"N3合格レベル！ Ajoyib!":pct>=60?"もう少し！ Yaqinlashyapsiz!":"各機能で復習してください。";document.getElementById('m-breakdown').innerHTML='語彙: '+mVS+'/'+mVT+'　文法: '+mGS+'/'+mGT+'　読解: '+mRS+'/'+mRT;showSub('mock','m-result');}
-</script>
 
+</script>
+<script>
+/* ===== ネパール語データ（元データの並び順） ===== */
+Object.assign(NP_TRANS,{
+"配筋":"डण्डी (रड) बिछाउनु","型枠":"फर्मा (कंक्रिटको साँचो)","打設":"कंक्रिट ढलान गर्नु","養生":"क्युरिङ / ढाकेर सुरक्षित राख्नु","かぶり厚":"क्लियर कभर (डण्डीमाथिको कंक्रिटको मोटाइ)","スペーサー":"स्पेसर (कभर ब्लक)","墨出し":"लेआउटको रेखा तान्नु","足場":"मचान (स्क्याफोल्डिङ)","ジャンカ":"हनीकम्ब (कंक्रिटको खोक्रो दोष)","脱型":"फर्मा खोल्नु","立ち上がり":"भित्ताको ठाडो भाग","均し":"सतह सम्याउनु",
+"立入禁止":"प्रवेश निषेध","KY活動":"KY गतिविधि (खतरा पूर्वानुमान)","ヒヤリハット":"झन्डै दुर्घटना हुने घटना","是正指示":"सुधार गर्ने निर्देशन","安全帯":"सेफ्टी बेल्ट","指差し確認":"औंलाले देखाएर जाँच्नु","開口部":"खुला भाग (प्वाल)","吊り荷":"झुन्ड्याइएको भार","墜落防止":"उचाइबाट खस्न नदिनु","保護具":"सुरक्षा उपकरण","火気厳禁":"आगो सख्त मनाही","新規入場者教育":"साइटमा नयाँ आउनेको तालिम",
+"施工図":"निर्माण नक्सा","工程表":"कार्य तालिका","バイブレーター":"भाइब्रेटर","スランプ試験":"स्लम्प परीक्षण","セパレーター":"सेपरेटर (फर्माको दूरी राख्ने बोल्ट)","解体":"खोल्नु / भत्काउनु","養生期間":"क्युरिङ अवधि","配合設計":"कंक्रिट मिश्रणको डिजाइन","検尺":"नापेर जाँच्नु","圧接":"डण्डीको प्रेसर वेल्डिङ","施工記録":"निर्माण अभिलेख","立会い検査":"सँगै उपस्थित भई गरिने जाँच",
+"進捗報告":"प्रगति रिपोर्ट","不具合":"खराबी / दोष","誤差":"नापको फरक","手戻り":"फेरि गर्नुपर्ने काम","承認":"स्वीकृति","指摘事項":"औंल्याइएका कुरा","完了報告":"काम सकिएको रिपोर्ट","変更指示":"परिवर्तनको निर्देशन","工期遅延":"निर्माण अवधि ढिलो हुनु","是正完了":"सुधार पूरा",
+"施工管理":"निर्माण व्यवस्थापन","品質管理":"गुणस्तर व्यवस्थापन","工程管理":"कार्य तालिका व्यवस्थापन","発注":"अर्डर गर्नु","搬入":"सामान भित्र ल्याउनु","仮設":"अस्थायी संरचना","竣工":"निर्माण सम्पन्न","引き渡し":"हस्तान्तरण","瑕疵担保":"निर्माण दोषको जिम्मेवारी","協力会社":"सहयोगी कम्पनी","原価管理":"लागत व्यवस्थापन","安全管理":"सुरक्षा व्यवस्थापन",
+"朝礼":"बिहानको सभा","打ち合わせ":"छलफल / बैठक","工程会議":"कार्य तालिकाको बैठक","作業計画書":"कार्य योजना पत्र","届け出":"निकायमा दिने सूचना / निवेदन","元請け":"मुख्य ठेकेदार","下請け":"उप-ठेकेदार","作業員名簿":"कामदारको नामावली","工事日報":"दैनिक कार्य रिपोर्ट","安全パトロール":"सुरक्षा गस्ती","施工体制台帳":"निर्माण संगठनको खाता","安全朝礼":"बिहानको सुरक्षा सभा"});
+
+const NE_VX=[
+"भित्ताको डण्डी नक्साअनुसार छ कि छैन जाँच गर्नुहोस्।","फर्मा जोड्नुअघि फर्मा-तेल लगाउनुहोस्।","भोलि बिहान कंक्रिट ढलान गर्छौं।","ढलानपछि २४ घण्टा क्युरिङ सिट नहटाउनुहोस्।","क्लियर कभर नपुगे डण्डीमा खिया लाग्ने कारण बन्छ।","स्पेसर प्रयोग गरेर डण्डीको दूरी सही राख्नुहोस्।","लेआउटको रेखा तानिसकेपछि सुपरभाइजरलाई खबर गर्नुहोस्।","मचान खोल्नुअघि सबैजना त्यहाँबाट हट्नुहोस्।","फर्मा खोलेपछि हनीकम्ब छ कि छैन जाँच गर्नुहोस्।","कंक्रिट कडा भएपछि मात्र फर्मा खोल्नुहोस्।","आज तेस्रो तलाको भित्ताको कंक्रिट ढलान गर्छौं।","ढलानपछि तुरुन्तै कंक्रिटको सतह सम्याउनुहोस्।",
+"क्रेनको काम हुँदा झुन्ड्याइएको भारमुनि प्रवेश निषेध छ।","काम अघि KY गतिविधि गरेर खतरनाक ठाउँ पत्ता लगाउँछौं।","सानो झन्डै दुर्घटना पनि अनिवार्य रिपोर्ट गर्नुहोस्।","सुपरभाइजरबाट सुधारको निर्देशन पाएपछि तुरुन्तै सुधार गर्नुहोस्।","२ मिटर वा त्योभन्दा माथि अनिवार्य सेफ्टी बेल्ट लगाउनुहोस्।","भारी मेसिन चलाउनुअघि औंलाले देखाएर जाँच गर्नुहोस्।","खुला भागमा अनिवार्य सुरक्षा ढक्कन लगाउनुहोस्।","झुन्ड्याइएको भारमुनि कहिल्यै नजानुहोस्।","खस्न नदिन जाली टाँग्नुहोस्।","वेल्डिङको काममा उपयुक्त सुरक्षा उपकरण लगाउनुहोस्।","कंक्रिट क्युरिङ हुँदा वरिपरि आगो सख्त मनाही गर्नुहोस्।","साइटमा पहिलो पटक आउनेले अनिवार्य तालिम लिनुहोस्।",
+"निर्माण नक्सा हेरेर फर्माको नाप जाँच गर्नुहोस्।","कार्य तालिका फेरिएकाले भोलि बिहानको सभामा बताउँछौं।","भाइब्रेटर चलाउँदै कंक्रिट बराबर खन्याउनुहोस्।","कंक्रिट गाडी आएपछि तुरुन्तै स्लम्प परीक्षण गर्नुहोस्।","सेपरेटरको दूरी नक्सासँग मिल्छ कि मिल्दैन जाँच गर्नुहोस्।","मचान खोल्ने काम सूचना दिएपछि मात्र गर्नुहोस्।","क्युरिङ अवधिमा कम्पन नदिनुहोस्।","मिश्रण डिजाइनअनुसार सही अनुपातमा कंक्रिट बनाउनुहोस्।","डण्डी बिछाइसकेपछि नापेर जाँच गर्नुहोस्।","प्रेसर वेल्डिङ गरेको डण्डीको अनिवार्य जाँच गराउनुहोस्।","कंक्रिट ढलानअघि अभिलेखका लागि फोटो खिच्नुहोस्।","भोलि १० बजे सँगै गरिने जाँच छ।",
+"हरेक दिन १७ बजे सुपरभाइजरलाई प्रगति रिपोर्ट गर्नुहोस्।","खराबी भेटेपछि तुरुन्तै फोटो खिचेर रिपोर्ट गर्नुहोस्।","नक्सासँग ५ मिलिमिटर फरक छ, जाँच गरिदिनुहोस्।","फेरि गर्नुपर्ने काम आएकाले तालिका १ दिन ढिलो हुन्छ।","फर्मा जोडिसकियो, स्वीकृति दिनुहोस्।","हिजो औंल्याइएका सबै कुरा सुधार गर्‍यौं।","डण्डी बिछाइसकेको रिपोर्ट सुपरभाइजरलाई बुझाउनुहोस्।","परिवर्तनको निर्देशन आएकाले नक्सा सच्याउनुहोस्।","लगातार पानी परेकाले निर्माण अवधि ढिलो भइरहेको छ।","औंल्याइएको ठाउँको सुधार पूरा भएको रिपोर्ट गर्छु।","निर्माण अभिलेख फोटोसहित बुझाउनुहोस्।","भोलिको जाँचमा सँगै उपस्थित हुनुहोस्।",
+"निर्माण व्यवस्थापनको जिम्मेवार व्यक्तिले हरेक दिन तालिका जाँच गर्नुहोस्।","गुणस्तर व्यवस्थापनका लागि हरेक पटक स्लम्प परीक्षण गर्नुहोस्।","कार्य तालिका व्यवस्थापन राम्रो भए समयमै काम सकिन्छ।","कंक्रिटको अर्डर ढलानको ३ दिनअघिसम्म गर्नुहोस्।","डण्डी भित्र ल्याउने काम भोलि बिहान ८ बजे गर्ने योजना छ।","काम सुरु हुनुअघि अस्थायी बिजुलीको व्यवस्था गर्नुहोस्।","निर्माण सम्पन्न अर्को महिनाको अन्त्यमा हुने योजना छ।","हस्तान्तरणअघि अन्तिम जाँच गर्छौं।","हस्तान्तरणपछि २ वर्ष निर्माण दोषको जिम्मेवारी हुन्छ।","सहयोगी कम्पनीसँगको बैठक हप्तामा १ पटक गर्छौं।","सामग्री खेर नफाली लागत व्यवस्थापन राम्ररी गर्नुहोस्।","सुरक्षा व्यवस्थापनका लागि काम अघिको जाँच राम्ररी गर्नुहोस्।",
+"हरेक बिहान ८ बजे बिहानको सभा गर्छौं।","हप्तामा १ पटक सबैको बैठक हुन्छ।","कार्य तालिकाको बैठकमा अर्को हप्ताको काम पक्का गर्छौं।","नयाँ काम सुरु गर्नुअघि कार्य योजना पत्र बुझाउनुहोस्।","मचान खोल्न पहिल्यै सूचना दिनुपर्छ।","मुख्य ठेकेदारबाट परिवर्तनको निर्देशन आए तुरुन्तै काम गर्छौं।","उप-ठेकेदारका कामदारले पनि सुरक्षा तालिम लिनुपर्छ।","नयाँ कामदार आएपछि कामदारको नामावली अद्यावधिक गर्नुहोस्।","हरेक दिन काम सकिएपछि दैनिक रिपोर्ट लेख्नुहोस्।","हप्तामा १ पटक सुरक्षा गस्ती गर्छौं।","निर्माण संगठनको खाता साइटमै राख्नुहोस्।","सुरक्षा सभामा आजको खतरनाक काम सबैले मिलेर पक्का गर्छौं।"];
+
+const NE_GQ=[
+"कंक्रिट कडा भएपछि फर्मा खोल्नुहोस्।","हनीकम्ब भयो भने बलियोपन घट्छ।","स्पेसर प्रयोग गरे क्लियर कभर कायम रहन्छ।","पानी पर्‍यो भने क्युरिङ सिटले ढाक्नुहोस्।","कंक्रिट सुके पनि तुरुन्तै क्युरिङ नहटाउनुहोस्।","डण्डी बिछाइसकेपछि सुपरभाइजरलाई जाँच गर्न अनुरोध गर्नुहोस्।","भाइब्रेटर चलाउँदै कंक्रिट बराबर खन्याउनुहोस्।","भोलि ढलान गर्ने हो भने आजै फर्माको जाँच सक्नुहोस्।",
+"सुपरभाइजरबाट सुधारको निर्देशन दिइयो।","हिजो अचानक पानी परेर ढलान रोकियो।","सुपरभाइजरले डण्डीको गल्ती औंल्याए → डण्डीको गल्ती सुपरभाइजरद्वारा औंल्याइयो।","(अनुरोध गरेर) सुपरभाइजरलाई नक्सा जाँच गरिदिन लगाएँ।","कंक्रिटको बलियोपन नपुगेकाले निर्माण अवधि लम्बियो।","जाँचको नतिजामा फर्माको दूरी औंल्याइयो।","बलियो हावाले मचान ढालिदियो।","\"ढलान जाँच पास भएपछि गरियो\" को अर्थ के हो?",
+"नयाँ कामदारलाई मचानको जाँच गर्न लगाउनुहोस्।","निर्माण नक्सा म सच्याउँछु (अनुमति लिएर, विनम्र)।","मैले मातहतको कामदारलाई फर्मा जाँच गर्न लगाएँ।","फर्मा खोल्दा हुन्छ?","क्युरिङ अवधिमा कम्पन दिनु हुँदैन।","हिजो पानीले गर्दा काम रोक्न बाध्य भएँ।","मलाई एक पटक साइट जाँच गर्न दिनुहोस्।","नयाँ कामदारलाई साइट सफा गर्न लगाएँ।",
+"यो फर्मा त एक्लैले जोड्न सकिन्छ।","कंक्रिट भोलि बिहानसम्म कडा भइसकेको हुनुपर्छ।","फर्माको जोर्नीबाट कंक्रिट चुहिइरहेको जस्तो देखिन्छ।","यो मचान पुरानो छ, ढल्ला जस्तो छ।","अर्को हप्तादेखि कार्य तालिका फेरिन्छ रे।","साइटमा सधैं सेफ्टी बेल्ट लगाउनुपर्छ।","अभ्यास गरे निर्माण नक्सा पढ्न सक्ने भइन्छ।","यो साइटमा ठूलो क्रेन प्रयोग गर्न सकिन्छ।",
+"(अनुरोध गरेर) सुपरभाइजरबाट निर्माण नक्सा जाँच गराएँ।","नयाँ कामदारलाई फर्मा जोड्ने तरिका सिकाइदिएँ।","यामादा सुपरभाइजरले मलाई नक्सा हेर्ने तरिका सिकाइदिनुभयो।","सुपरभाइजरबाट जाँच गरिदिनुभएको सहयोग पाएँ (विनम्र)।","यामादा सुपरभाइजरले साइट घुमाइदिनुभयो (विनम्र)।","सुपरभाइजर अलि चाँडै जाँच गर्न आइदिए हुन्थ्यो।","(मेरो दृष्टिले) सुपरभाइजरले मलाई कार्य तालिका देखाइदिनुभयो।","अनुमति लिएर साइटबाट अलि चाँडै निस्किएँ।",
+"भोलि बिहान ८ बजे साइटमा आएर जाँच गर्छु (नम्र)।","केही अघि सुपरभाइजरबाट परिवर्तनको निर्देशन पाएँ (नम्र)।","आजको ढलान ९ बजेदेखि छ (विनम्र)।","म अहिले तेस्रो तलामा काम गरिरहेको छु (नम्र)।","यामादा सुपरभाइजरले कति बजे साइट जाँच गर्नुहुन्छ? (आदर)","यामादा सुपरभाइजर अहिले कार्यालयमा हुनुहुन्छ? (आदर)","कृपया निर्माण नक्सा जाँच गरिदिनुहोस्।","सुधार पूरा भएको रिपोर्ट गर्न चाहन्छु (सबैभन्दा विनम्र)।"];
+
+const NE_GX=[
+"【たら】 कुनै काम सकिएपछिको सर्त। \"〜たら〜してください\" साइटको निर्देशनमा धेरै प्रयोग हुन्छ।","【と】 स्वाभाविक नतिजा। A भयो भने सधैं B हुन्छ।","【ば】 \"यदि … भने\"। क्रियाको रूप + ば।","आदेश वा अनुरोधको वाक्यमा 「と」 प्रयोग हुँदैन। 「たら」 प्रयोग गर्नुहोस्।","【ても】 \"… भए पनि\"। उल्टो नतिजा जनाउँछ।","【てから】 अघिल्लो काम सकिएपछि। क्रममा जोड दिन्छ।","【ながら】 दुई काम एकैचोटि गर्नु।","【なら】 \"… हो भने\"। त्यो अवस्थालाई आधार मानेर भन्ने।",
+"「出す→出される」 कर्मवाच्यको आधारभूत रूप। रिपोर्टमा धेरै आउँछ।","【迷惑の受け身】 आफूलाई समस्या वा नोक्सान परेको जनाउँछ।","「指摘する→指摘される」 कर्मवाच्यको आधारभूत परिवर्तन।","【してもらう】 अरूले गरिदिएर आफूलाई फाइदा भयो। 【される】 तटस्थ कर्मवाच्य।","【によって】 कारण वा माध्यम जनाउँछ।","रिपोर्टमा 「〜が〜された」 रूप प्रयोग हुन्छ। साइटमा धेरै चल्छ।","「倒れる」 = आफैं ढल्नु। 「倒される」 = अरू कुराले ढालिदिनु।","「行われた」 = \"गरियो\" (कर्मवाच्य)। कागजात पढ्न अनिवार्य।",
+"【させる】 मातहत वा जुनियरलाई काम गर्न लगाउनु। फोरम्यानको भाषा।","【させていただく】 「させてもらう」 को विनम्र रूप।","【させる】 निर्देशन दिएर गराउनु। 【してもらう】 अनुरोध गरेर गराउनु।","【〜てもいいですか】 अनुमति माग्ने आधारभूत रूप।","【てはいけない】 मनाही। साइटको सुरक्षा नियममा अनिवार्य।","【させられる】 आफ्नो इच्छाविपरीत गर्न बाध्य हुनु।","【させてください】 आफूले गर्न चाहेको कामको अनुमति माग्नु।","फोरम्यानले मातहतलाई निर्देशन दिँदा 「させる」 प्रयोग हुन्छ।",
+"「る」 क्रिया (एक समूह) को सक्ने रूप: मूल + られる।","【はずだ】 तर्कअनुसार त्यस्तै हुनुपर्छ।","【ようだ】 आँखाले देखेको अवस्थाबाट अनुमान।","【そうだ】 अहिलेको अवस्था हेरेर छिट्टै हुने कुराको अनुमान।","【らしい】 बाहिरबाट सुनेको जानकारीका आधारमा भन्ने।","【べきだ】 गर्नैपर्ने कर्तव्य वा कडा सल्लाह।","【ようになる】 क्षमता वा अवस्थामा आएको परिवर्तन।","【〜ことができる】 \"… गर्न सकिन्छ\" को विनम्र रूप।",
+"【〜てもらう】 अरूले गरिदिएको फाइदा आफूले पाउनु।","【〜てあげる】 आफूले अरूका लागि गरिदिनु।","【〜てくれる】 अरूले मेरा लागि गरिदिनु।","【〜ていただく】 「してもらう」 को विनम्र रूप।","【〜てくださる】 「してくれる」 को विनम्र रूप। आफूभन्दा माथिकाको काममा।","【〜てほしい】 अरूले गरिदिऊन् भन्ने चाहना।","「くれる」 = अरूले मलाई गरिदिनु। कर्ता 「監督が」 भएकाले 「いただく」 मिल्दैन।","【〜させてもらう】 अनुमति लिएर गर्नु। 「させていただく」 भन्दा अलि सामान्य।",
+"【いたす】 「する」 को नम्र रूप। आफ्नो काममा प्रयोग।","【いただく】 「もらう」 को नम्र रूप। 「くださる」 दिने व्यक्तिको काममा प्रयोग हुन्छ।","【ございます】 「あります」 को सबैभन्दा विनम्र रूप।","【おります】 「いる」 को नम्र रूप। आफ्नो बारेमा प्रयोग।","【なさる】 「する」 को आदरसूचक रूप। अरूको काममा प्रयोग।","【いらっしゃる】 「いる・来る・行く」 को आदरसूचक रूप।","【ご〜ください】 「〜してください」 को विनम्र रूप।","【させていただく】 सबैभन्दा विनम्र। औपचारिक रिपोर्टमा प्रयोग।"];
+
+const NE_CN=["【दृश्य】 बिहान ८ बजे। मुख्य ठेकेदारका सुपरभाइजर यामादाबाट आजको कामको निर्देशन पाउँदै हुनुहुन्छ।","【दृश्य】 बिहान १० बजे। दोस्रो तलाको खुला भागको सुरक्षा ढक्कन खुलेको भेटियो।","【दृश्य】 दिउँसो २ बजे। सुपरभाइजर यामादा डण्डीको जाँच गर्न आउनुभयो।","【दृश्य】 फर्मा खोल्दा भित्तामा हनीकम्ब भेटियो।","【दृश्य】 भोलिको ढलान पानीले गर्दा सर्ने जस्तो छ। सुपरभाइजरलाई खबर गर्दै हुनुहुन्छ।","【दृश्य】 सुरक्षा जिम्मेवार सुजुकी साइटमा सुरक्षा गस्ती गर्दै हुनुहुन्छ।"];
+const NE_CL=[
+"आज तेस्रो तलाको भित्ता ढलान गर्छौं। कंक्रिट गाडी ९ बजे आउँछ। ढलानअघि डण्डी र क्लियर कभरको अन्तिम जाँच गरिदिनुहोस्।","खुला भागको थप डण्डी नक्साअनुसार छ कि छैन विशेष ध्यान दिएर हेर्नुहोस्। स्लम्प परीक्षण पनि नबिर्सनुहोस्।","बुझेँ। साथीहरू, ९ बजे कंक्रिट आउँछ, त्यसअघि डण्डीको जाँच सक्नुहोस्।","जाँच सकिएपछि मलाई खबर गरेर मात्र अर्को काम सुरु गर्नुहोस्।",
+"यामादा सुपरभाइजर, एकछिन समय मिल्छ? एउटा कुरा रिपोर्ट गर्नु छ।","हजुर, भन्नुहोस्।","दोस्रो तलाको उत्तरतिरको खुला भागको ढक्कन खुलेको थियो। खस्ने खतरा छ।","बुझेँ। तुरुन्तै मिलाइदिनुहुन्छ?","काम सकियो। अबदेखि बिहानको सभामा खुला भाग जाँच गर्ने गर्छौं।",
+"अब डण्डीको जाँच गर्छु। क्लियर कभर नक्साअनुसार छ?","खुला भागको थप डण्डी कस्तो छ?","यहाँको डण्डीको दूरी अलि बढी जस्तो छ। सच्याउन सकिन्छ?","जाँच गरेर तुरुन्तै सच्याउँछु।",
+"यामादा सुपरभाइजर, एउटा रिपोर्ट छ। तेस्रो तलाको उत्तरी भित्तामा हनीकम्ब भेटियो।","ठाउँ र आकार बताउनुहोस्।","फोटो खिचेर सुधार योजना पत्र बुझाउनुहोस्।","सुधार सकिएपछि फोटो र अभिलेखसहित रिपोर्ट गर्छु।",
+"यामादा सुपरभाइजर, भोलिको ढलानबारे खबर गर्न चाहन्थेँ।","हजुर, के हो?","मौसम पूर्वानुमानअनुसार भोलि बिहान पानी पर्छ रे। ढलान सार्न अनुरोध गर्न चाहन्थेँ।","बुझेँ। त्यसो भए पर्सि सार्दा हुन्छ?","त्यसो भए फेरिएको तालिका पक्का भएपछि सबैलाई खबर गर्छु।",
+"एकछिन समय मिल्छ? आजको KY गतिविधिको अभिलेख देखाइदिनुहुन्छ?","हजुर, लिनुहोस्। आजको KY गतिविधिको अभिलेख हो।","धन्यवाद। तेस्रो तलाको खुला भागमा ढक्कन नभएको जस्तो छ। सुधार गरिदिनुहोस्।","माफ गर्नुहोस्। जाँच पुगेको रहेनछ। तुरुन्तै मिलाउँछु।","सुधार पूरा भयो। अबदेखि सुरक्षा गस्तीअघि आफैं जाँच गर्ने गर्छौं।"];
+/* [質問, 解説] */
+const NE_CQ=[
+["आजको मुख्य काम के हो?","\"तेस्रो तलाको भित्ता ढलान\" आजको मुख्य काम हो।"],["\"स्लम्प परीक्षण\" कहिले गर्ने?","कंक्रिट गाडी आएलगत्तै, ढलानअघि गर्ने।"],["खाली ठाउँमा कुन विभक्ति आउँछ?","\"9時に来る\" → समयमा 「に」। 「まで」 = सम्म, 「から」 = देखि।"],["खाली ठाउँमा कुन रूप आउँछ?","「〜たら」 काम सकिएपछिको सर्त। \"確認が終わったら報告して\" स्वाभाविक हुन्छ।"],
+["「少しよろしいでしょうか」 किन भनिन्छ?","कुरा सुरु गर्नुअघि अर्को व्यक्तिको समय मिल्छ कि सोध्ने विनम्र वाक्य।"],["खाली ठाउँमा कुन विभक्ति आउँछ?","\"危険がある\" \"問題がある\" जस्तो \"छ\" भन्ने वाक्यमा 「が」।"],["सबैभन्दा उपयुक्त जवाफ कुन हो?","【させていただく】 सबैभन्दा विनम्र। मुख्य ठेकेदारलाई जवाफ दिँदा उत्तम।"],["खाली ठाउँमा कुन रूप ठीक हुन्छ?","【〜するようにする】 अबदेखि बानी बनाउँछु भन्ने वाचा। दोहोरिन नदिन प्रयोग।"],
+["पेशेवर जवाफ कुन हो?","कसरी (स्पेसर) र नतिजा (कायम छ) दुवै सँगै भन्नु पेशेवर तरिका हो।"],["「〜はどうなっていますか」 को जवाफ कुन हो?","「〜ています」 ले अहिलेको अवस्था बताउँछ। 「施工できています」 पूरा जवाफ हो।"],["「広いようです」 को 「ようです」 ले के जनाउँछ?","【ようだ】 आँखाले देखेर गरिएको अनुमान।"],["सबैभन्दा विनम्र रूप कुन हो?","【いたします】 「する」 को नम्र रूप। मुख्य ठेकेदारलाई रिपोर्ट गर्दा प्रयोग।"],
+["\"भेटियो\" भनेर रिपोर्ट गर्ने उपयुक्त रूप कुन हो?","【見つかりました】 = \"भेटियो\"। 「ジャンカが」 सँग 「見つかる」 आउँछ, 「見つける」 सँग 「を」 आउँछ।"],["\"३ ठाउँ, व्यास करिब ५ सेमी\" भन्दा कुन गणना शब्द ठीक हो?","【か所】 ठाउँ गन्ने शब्द।"],["सबैभन्दा उपयुक्त जवाफ कुन हो?","समयसीमा (本日中) + विनम्र रूप = विश्वास दिने पेशेवर जवाफ।"],["खाली ठाउँमा कुन सर्त रूप आउँछ?","「〜たら〜いたします」 = सकिएपछि … गर्छु भन्ने विनम्र वाचा।"],
+["सबैभन्दा विनम्र रूप कुन हो?","「〜したいのですが」 = 「〜したい」 को विनम्र सुरुवात।"],["「降るらしいです」 को 「らしい」 ले के जनाउँछ?","【らしい】 बाहिरको जानकारी (मौसम पूर्वानुमान आदि) का आधारमा।"],["\"पर्सि सार्दा हुन्छ?\" को विनम्र जवाफ कुन हो?","「〜であれば問題ございません」 = सर्त स्पष्ट गरेर विनम्र सहमति।"],["दुई खाली ठाउँको सही जोडी कुन हो?","「〜たら〜いたします」 = पक्का भएपछि … गर्छु भन्ने विनम्र वाचा।"],
+["「見せてもらえますか」 कस्तो अभिव्यक्ति हो?","「〜てもらえますか」 = 「〜してください」 को विनम्र अनुरोध।"],["「はい」 पछि सबैभन्दा उपयुक्त कुन हो?","「はい、どうぞ」 = केही दिँदा भनिने विनम्र वाक्य।"],["「ないようです」 को 「ようです」 को अर्थ के हो?","【ようだ】 देखेको अवस्थाबाट गरिएको अनुमान।"],["माफी माग्दा उपयुक्त वाक्य कुन हो?","「申し訳ありませんでした」 = सबैभन्दा विनम्र माफी। 「〜いたします」 सँगै प्रयोग।"],["「今後は〜するようにします」 को अर्थ के हो?","【〜するようにする】 अबदेखि बानी बनाउँछु भन्ने वाचा।"]];
+const NE_RT=[
+`【कार्य निर्देशन पत्र】 तेस्रो तलाको फर्मा खोल्ने काम
+मिति: 〇/〇〇 (बिही) बिहान ९ – साँझ ५ बजे
+जिम्मेवार: फोरम्यान इस्लामोभ
+ठाउँ: तेस्रो तला, उत्तर र दक्षिणको भित्ताको फर्मा
+
+【कामको क्रम】
+1. खोल्नुअघि सबै कामदारले हेलमेट र सेफ्टी बेल्ट लगाएको जाँच गर्ने।
+2. गलबार आदि औजार चलाउँदा वरिपरि राम्ररी ध्यान दिने।
+3. कंक्रिटको क्युरिङ अवधि (ढलानबाट ७२ घण्टा वा बढी) बितेको पक्का गरेर मात्र खोल्न सुरु गर्ने।
+4. फर्माका सामान मिलाएर तोकिएको ठाउँमा थुपार्ने।
+5. खोलेपछि हनीकम्ब आदि खराबी भेटिए तुरुन्तै सुपरभाइजरलाई रिपोर्ट गर्ने।
+6. काम सकिएपछि सरसफाइ गर्ने र काम सकिएको रिपोर्ट गर्ने।
+
+【ध्यान दिने कुरा】
+・खोल्दा तल्लो तलामा सामान खस्न सक्छ, ध्यान दिने।
+・खुला भागमा अनिवार्य सुरक्षा ढक्कन लगाउने।`,
+`【सुरक्षा सूचना नं. १२】 खस्न नदिने नियम कडाइका साथ पालना
+जारी: 〇/〇〇 RC Haus सुरक्षा व्यवस्थापन विभाग
+
+गत महिना अर्को साइटमा हुक नलगाएकाले खस्ने दुर्घटना भयो।
+यस साइटमा पनि सबै कामदारले तलका कुरा पालना गर्नुहोस्।
+
+【अनिवार्य पालना गर्ने】
+1. २ मिटर वा माथिको काममा अनिवार्य सेफ्टी बेल्ट लगाउने र हुक अड्काउने।
+2. काम अघि सेफ्टी बेल्ट जाँच गर्ने; बेल्ट च्यातिएको वा धातुको भाग बिग्रेको छ कि हेर्ने।
+3. खुला भागको वरिपरि रेलिङ वा सुरक्षा ढक्कन राख्ने।
+4. KY गतिविधिमा "खस्ने" खतरा अनिवार्य उठाउने र उपाय सबैले पक्का गर्ने।
+
+【पालना नगरे】
+・सुधारको निर्देशन दिइन्छ।
+・सुधार नभए साइटमा प्रवेश रोक लगाउन सकिन्छ।
+
+यो सूचना बिहानको सभामा सबै कामदारलाई राम्ररी जानकारी गराउनुहोस्।
+जिम्मेवार: साइट सुपरभाइजर यामादा`,
+`【सुधार रिपोर्ट】 कंक्रिटको खराबी (हनीकम्ब) बारे
+रिपोर्ट मिति: 〇/〇〇
+रिपोर्ट गर्ने: फोरम्यान इस्लामोभ
+
+【खराबीको विवरण】
+・ठाउँ: तेस्रो तलाको उत्तरी बाहिरी भित्ता (फर्मा खोलेपछि भेटिएको)
+・प्रकार: हनीकम्ब (कंक्रिट राम्ररी नभरिएको)
+・आकार: व्यास करिब ५–८ सेमी, ३ ठाउँ
+
+【कारण】
+ढलानका बेला भाइब्रेटर राम्ररी नचलाएकाले कंक्रिट फर्माको कुनासम्म नपुगेको ठानिन्छ।
+
+【सुधारको काम】
+1. डिस्क ग्राइन्डरले घोटेर खराब भाग हटायौं।
+2. मर्मतका लागि बनेको मोर्टार भरेर सतह सम्यायौं।
+3. मर्मतपछि २४ घण्टा क्युरिङ सिटले ढाकेर राख्यौं।
+
+【फेरि हुन नदिने उपाय】
+・भाइब्रेटर ३० सेमीको दूरीमा, एक ठाउँमा १० सेकेन्ड वा बढी अनिवार्य चलाउने।
+・ढलानपछि फर्मालाई हथौडाले ठोकेर भरिएको छ कि छैन जाँच्ने।`,
+`【कार्य तालिका परिवर्तनको सूचना】 कंक्रिट ढलानको तालिका परिवर्तन
+सूचना मिति: 〇/〇〇
+जारी गर्ने: साइट सुपरभाइजर यामादा
+कसलाई: सबै सहयोगी कम्पनी
+
+【परिवर्तन】
+तेस्रो तलाको स्ल्याब ढलान खराब मौसमले गर्दा यसरी सारिन्छ।
+पहिले: 〇/〇〇 (सोम) बिहान ९ बजेदेखि
+अब: 〇/〇〇 (बुध) बिहान ९ बजेदेखि
+
+【कारण】
+सोमबार बिहानदेखि दिउँसोसम्म ठूलो पानी पर्ने पूर्वानुमान छ। कंक्रिटको गुणस्तर कायम राख्न घाम लागेको वा बादल लागेको दिन मात्र ढलान गरिन्छ।
+
+【गर्नुपर्ने काम】
+1. प्रत्येक कम्पनीले नयाँ मितिअनुसार कामदार मिलाउनुहोस्।
+2. कंक्रिट कम्पनीको अर्डर मुख्य ठेकेदारले परिवर्तन गर्छ।
+3. नबुझेको कुरा भए यामादा (090-XXXX-XXXX) लाई सम्पर्क गर्नुहोस्।
+
+असुविधाका लागि माफ गर्नुहोस्, सहयोगको अनुरोध गर्छौं।`];
+const NE_RQ=[
+["फर्मा खोल्न सुरु गर्न मिल्ने सर्त के हो?","क्रम ३ मा \"ढलानबाट ७२ घण्टा वा बढी बितेको पक्का गरेर\" भनिएको छ।"],["हनीकम्ब भेटिए सबैभन्दा पहिले के गर्ने?","क्रम ५ मा \"तुरुन्तै सुपरभाइजरलाई रिपोर्ट गर्ने\" भनिएको छ।"],["「所定の場所」 को अर्थ के हो?","「所定」 = पहिल्यै तोकिएको।"],["काम सकिएपछि गर्नुपर्ने दुई कुरा के हुन्?","क्रम ६: सरसफाइ र काम सकिएको रिपोर्ट।"],
+["यो सूचना किन निकालियो?","गत महिना अर्को साइटमा हुक नलगाएकाले खस्ने दुर्घटना भएकाले।"],["सेफ्टी बेल्टको हुक कहिले लगाउनुपर्छ?","२ मिटर वा माथिको काममा अनिवार्य।"],["पालना नगरे सबैभन्दा पहिले के हुन्छ?","पहिले सुधारको निर्देशन। त्यसपछि पनि नसुध्रिए प्रवेश रोक।"],["「周知徹底」 को अर्थ के हो?","「周知」 = सबैलाई जानकारी दिनु। 「徹底」 = पूर्ण रूपमा गर्नु।"],
+["हनीकम्ब हुनुको कारण के हो?","ढलानका बेला भाइब्रेटर राम्ररी नचलाएकाले।"],["सुधारको सही क्रम कुन हो?","१ घोटेर हटाउने → २ मोर्टार भर्ने → ३ क्युरिङ।"],["भाइब्रेटर कति समय चलाउने?","एक ठाउँमा १० सेकेन्ड वा बढी भनेर स्पष्ट लेखिएको छ।"],["「是正が完了したことをご報告いたします」 को व्याकरण कस्तो हो?","「ご報告いたします」 = नम्र रूप। 「〜こと」 ले क्रियालाई नाम बनाउँछ।"],
+["ढलान किन सारियो?","खराब मौसम; ठूलो पानी पर्ने पूर्वानुमान भएकाले।"],["कंक्रिट कम्पनीको अर्डर कसले परिवर्तन गर्छ?","मुख्य ठेकेदारले गर्छ भनेर लेखिएको छ।"],["ढलानका लागि तोकिएको सर्त के हो?","घाम लागेको वा बादल लागेको दिन मात्र।"],["「ご迷惑をおかけしますが、ご協力をお願いいたします」 किन लेखिएको हो?","असुविधाका लागि माफी माग्दै सहयोगको विनम्र अनुरोध। व्यावसायिक पत्र टुंग्याउने तरिका।"]];
+
+/* ===== 問題の修正（正解が2つある・日本語として誤り） ===== */
+(function(){
+ const G=(c,i,o)=>Object.assign(GD[c][i],o);
+ G('condition',1,{choices:['と','ても','ながら','たり']});
+ G('condition',5,{choices:['てから','たり','ても','ながら']});
+ G('condition',7,{choices:['なら','たら','と','ても']});
+ G('causative',1,{choices:['させていただきます','なさいます','させました','してください']});
+ G('potential',4,{choices:['らしいです','つもりです','ことです','べきです']});
+ G('potential',6,{choices:['ようになります','ことができます','ままです','べきです']});
+ G('give_receive',6,{choices:['てくれました','てもらいました','てあげました','ていただきました'],ex:'「くれる」は相手→自分への恩恵。主語が「監督が」なので「いただく」は使えない。'});
+ G('give_receive',7,{choices:['させてもらいました','させられました','させてあげました','させてくれました']});
+ G('keigo',0,{q:'明日の朝8時に現場に伺い、確認___（謙譲）。',uz:"Ertaga ertalab soat 8 da ish joyiga borib, tekshiraman (kamtarona).",choices:['いたします','なさいます','ございます','くださいます'],ex:'【いたす】「する」の謙譲語。自分の行動に使う。'});
+ G('keigo',1,{q:'先ほど監督から変更指示を___（謙譲）。',choices:['いただきました','くださいました','いらっしゃいました','なさいました'],ex:'【いただく】「もらう」の謙譲語。「くださる」は、くれる人の行動に使う。'});
+ G('keigo',4,{choices:['なさる','いただく','いたす','おる']});
+ G('keigo',5,{ex:'【いらっしゃる】「いる・来る・行く」の尊敬語。'});
+ G('keigo',7,{choices:['させていただきます','なさいます','させてください','してください']});
+ const s=SCENARIOS[0].steps;
+ s.forEach(x=>{if(x.jp)x.jp=x.jp.replace('9時___に生コン','9時___生コン');if(x.choices&&x.choices[3]==='ごろ')x.choices[3]='で';});
+ SCENARIOS[3].steps.forEach(x=>{if(x.explain&&x.explain.indexOf('【見つかりました】')===0)x.explain='【見つかる】自動詞。「ジャンカが見つかる」「ジャンカを見つける」と助詞が変わる。';});
+})();
+/* ===== 訳の割り当て ===== */
+const NE_ERR=[];
+(function(){
+ const put=(items,arr,fn,name)=>{if(items.length!==arr.length)NE_ERR.push(name+':'+items.length+'/'+arr.length);items.forEach((it,i)=>fn(it,arr[i]));};
+ put(Object.values(VD).flat(),NE_VX,(w,n)=>{w.nx=n;w.ne=NP_TRANS[w.jp];if(!w.ne)NE_ERR.push(w.jp);},'vx');
+ const g=Object.values(GD).flat();put(g,NE_GQ,(q,n)=>q.ne=n,'gq');put(g,NE_GX,(q,n)=>q.nx=n,'gx');
+ const st=SCENARIOS.flatMap(s=>s.steps),f=t=>st.filter(s=>s.type===t);
+ put(f('narrate'),NE_CN,(s,n)=>s.ne=n,'cn');put(f('line'),NE_CL,(s,n)=>s.ne=n,'cl');
+ put(f('question'),NE_CQ,(s,n)=>{s.ne=n[0];s.nx=n[1];},'cq');
+ put(RD,NE_RT,(r,n)=>r.ne=n,'rt');put(RD.flatMap(r=>r.questions),NE_RQ,(q,n)=>{q.ne=n[0];q.nx=n[1];},'rq');
+})();
+/* ===== 言語 ===== */
+const UI={
+ ne:{cat:'श्रेणी छान्नुहोस्',gsel:'व्याकरण छान्नुहोस्',csel:'संवाद छान्नुहोस्',rsel:'पढ्ने पाठ छान्नुहोस्',ok:'सही!',ng:'गलत',ans:'सही उत्तर',next:'अर्को →',cont:'अगाडि →',again:'फेरि गर्ने',show:'नेपाली अनुवाद हेर्ने',hide:'अनुवाद लुकाउने',m1:'日→ने',m2:'ने→日',mock:'शब्द, व्याकरण र पठन — जम्मा २० प्रश्न। हरेक पटक प्रश्न फेरिन्छ।',start:'परीक्षा सुरु गर्ने',hero:'निर्माण साइटको जापानी भाषा',res:'नतिजा हेर्ने',g:['उत्कृष्ट!','राम्रो!','अझै अभ्यास गरौं।','सुरुदेखि दोहोर्‍याऔं।']},
+ uz:{cat:'Kategoriyani tanlang',gsel:'Grammatikani tanlang',csel:'Stsenariyni tanlang',rsel:'Matnni tanlang',ok:"To'g'ri!",ng:"Noto'g'ri",ans:"To'g'ri javob",next:'Keyingi →',cont:'Davom etish →',again:'Yana bir marta',show:'',hide:'',m1:'日→Uz',m2:'Uz→日',mock:"Lug'at, grammatika, o'qish — 20 savol.",start:'Testni boshlash',hero:"Qurilish kasbi uchun yaratilgan",res:"Natijani ko'rish",g:['Ajoyib!','Yaxshi!','Yana mashq qiling.','Boshidan takrorlang.']}};
+let LG='ne';
+try{const s=localStorage.getItem('n3lang');if(s==='uz'||s==='ne')LG=s;}catch(e){}
+(function(){const m=/[?&]lang=(uz|ne)/.exec(location.search);if(m)LG=m[1];})();
+const $=id=>document.getElementById(id);
+const U=()=>UI[LG];
+const M=o=>LG==='ne'?(o.ne||''):(o.uz||'');       /* 意味 */
+const X=o=>LG==='ne'?(o.nx||''):'';                /* 解説・例文の訳 */
+const LC=()=>LG==='ne'?'ne-NP':'uz-UZ';
+function hasVoice(l){try{return speechSynthesis.getVoices().some(v=>v.lang.toLowerCase().replace('_','-').indexOf(l.slice(0,2))===0);}catch(e){return false;}}
+try{speechSynthesis.getVoices();}catch(e){}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+/* 訳の行。端末にその言語の声があるときだけ音声ボタンを出す */
+function tr(text,cls){const d=el('div',cls||'tr',text);d.lang=LG;if(text&&hasVoice(LC()))d.appendChild(mkSpk(text,LC()));return d;}
+const clean=s=>s.replace(/（[^）]*）/g,'').replace(/_+/g,'、');
+const fillIn=(q,a)=>q.replace(/（[^）]*）/g,'').replace('___',a);
+function fbShow(fb,ok,ansT,jp,ne,say){fb.innerHTML='';fb.className='fb '+(ok?'ok':'ng');
+ fb.appendChild(el('strong','',ok?'正解！ '+U().ok:'不正解 '+U().ng));
+ if(!ok)fb.appendChild(el('div','',U().ans+'：「'+ansT+'」'));
+ if(say){const r=el('div','fb-say',say);r.appendChild(mkSpk(say,'ja-JP'));fb.appendChild(r);}
+ if(jp)fb.appendChild(el('div','fb-jp',jp));if(ne)fb.appendChild(tr(ne));fb.style.display='block';}
+function pickMsg(p){const g=U().g;const j=['すばらしい！','よくできました！','もう少し練習しましょう。','もう一度復習しましょう。'];const i=p>=90?0:p>=70?1:p>=50?2:3;return j[i]+' '+g[i];}
+function setLang(l){LG=l;try{localStorage.setItem('n3lang',l);}catch(e){}try{speechSynthesis.cancel();}catch(e){}
+ applyUI();vHome();gHome();cHome();rHome();mHome();}
+function applyUI(){const u=U();
+ $('lg-ne').classList.toggle('active',LG==='ne');$('lg-uz').classList.toggle('active',LG==='uz');
+ document.querySelector('.hero-sub').textContent=u.hero;
+ const h=(id,j,t)=>{$(id).querySelector('p').textContent=j+' — '+t;};
+ h('v-home','カテゴリーを選んでください',u.cat);h('g-home','文法を選んでください',u.gsel);h('c-home','シナリオを選んでください',u.csel);h('r-home','文章を選んでください',u.rsel);
+ $('vm-jp').textContent=u.m1;$('vm-uz').textContent=u.m2;
+ ['v','g','m'].forEach(k=>$(k+'-nxt').firstElementChild.textContent='次へ '+u.next);
+ $('c-nxt').firstElementChild.textContent='続きへ '+u.cont;$('r-nxt').firstElementChild.textContent='次の問題 '+u.next;$('r-done').firstElementChild.textContent='結果を見る '+u.res;
+ ['v','g','c','r','m'].forEach(k=>$(k+'-result').querySelector('.btn-primary').textContent='もう一度 '+u.again);
+ $('mock-tr').textContent=u.mock;$('mock-start').textContent='テスト開始 — '+u.start;}
+function finish(k,ok,tot){const p=Math.round(ok/tot*100);$(k+'-rscore').textContent=ok+'/'+tot;$(k+'-rok').textContent=ok;$(k+'-rng').textContent=tot-ok;$(k+'-rpct').textContent=p+'%';$(k+'-rmsg').textContent=pickMsg(p);}
+function mkChoices(box,list,ans,cls,cb){box.innerHTML='';const a=[...list];sh(a);a.forEach(c=>{const b=el('button',cls);b.appendChild(el('div','cj',c));b.onclick=()=>{box.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===ans)x.classList.add(cls==='choice'?'correct':'ok');});const ok=c===ans;if(!ok)b.classList.add(cls==='choice'?'wrong':'ng');cb(ok);};box.appendChild(b);});}
+/* ===== 単語（答えは解答後に表示） ===== */
+function vR(){const w=vW[vI];$('v-bar').style.width=Math.round((vI+1)/vW.length*100)+'%';$('v-prog').textContent=(vI+1)+'/'+vW.length;$('v-fb').style.display='none';$('v-nxt').style.display='none';
+ const q=$('v-q'),ex=$('v-ex'),hint=$('v-hint');q.innerHTML='';ex.innerHTML='';hint.innerHTML='';hint.style.display='none';$('v-read').textContent='';
+ const pool=VD[vCat].filter(v=>v.jp!==w.jp);sh(pool);const three=pool.slice(0,3);
+ if(vM==='jp'){q.appendChild(el('span','',w.jp));q.appendChild(mkSpk(w.jp,'ja-JP'));$('v-read').textContent=w.read;ex.appendChild(document.createTextNode(w.ex));ex.appendChild(mkSpk(w.ex,'ja-JP'));}
+ else if(vM==='uz'){q.appendChild(tr(M(w),'q-mean'));}
+ else{q.textContent=w.ex.replace(w.jp,'＿＿＿');hint.style.display='block';hint.appendChild(tr(LG==='ne'?w.nx:w.uz,''));}
+ const f=vM==='jp'?M:(v=>v.jp);
+ mkChoices($('v-choices'),[w,...three].map(f),f(w),'choice',ok=>{if(ok)vS++;const fb=$('v-fb');fbShow(fb,ok,f(w),w.jp+'（'+w.read+'）= '+M(w),'',w.ex);if(X(w))fb.appendChild(tr(X(w)));$('v-nxt').style.display='block';});}
+function vRes(){finish('v',vS,vW.length);showSub('vocab','v-result');}
+/* ===== 文法 ===== */
+function gR(){const q=gQ[gI];$('g-bar').style.width=Math.round((gI+1)/gQ.length*100)+'%';$('g-prog').textContent=(gI+1)+'/'+gQ.length;$('g-hint').textContent=q.hint;const e=$('g-q');e.innerHTML='';e.appendChild(document.createTextNode(q.q));e.appendChild(mkSpk(clean(q.q),'ja-JP'));const m=$('g-uz');m.innerHTML='';m.appendChild(tr(M(q),''));$('g-fb').style.display='none';$('g-nxt').style.display='none';
+ mkChoices($('g-choices'),q.choices,q.ans,'choice',ok=>{if(ok)gS++;fbShow($('g-fb'),ok,q.ans,q.ex,X(q),q.q.indexOf('___')>=0?fillIn(q.q,q.ans):'');$('g-nxt').style.display='block';});}
+function gRes(){finish('g',gS,gQ.length);showSub('grammar','g-result');}
+/* ===== 会話 ===== */
+function cP(){const sc=SCENARIOS[cSI];$('c-fb').style.display='none';$('c-nxt').style.display='none';$('c-cw').innerHTML='';const d=$('c-dialog');
+ for(;;){if(cStI>=sc.steps.length){cRes();return;}const s=sc.steps[cStI];$('c-bar').style.width=Math.round(cStI/sc.steps.length*100)+'%';
+  if(s.type==='narrate'){const n=el('div','narrate',s.text);if(M(s))n.appendChild(tr(M(s)));d.appendChild(n);cStI++;continue;}
+  if(s.type==='line'){d.appendChild(el('p','conv-sp',s.speaker));const b=el('div','conv-bubble',s.jp);b.appendChild(mkSpk(clean(s.jp),'ja-JP'));d.appendChild(b);d.appendChild(tr(M(s),'conv-uz'));cStI++;
+   if(cStI<sc.steps.length&&sc.steps[cStI].type==='question'&&s.jp.indexOf('___')>=0)continue;
+   $('c-nxt').style.display='block';return;}
+  const qb=el('div','qbox','Q: '+s.q);if(M(s))qb.appendChild(tr(M(s),'tr-in'));d.appendChild(qb);cTo++;const w=el('div','conv-choices');$('c-cw').appendChild(w);
+  mkChoices(w,s.choices,s.choices[s.ans],'conv-choice',ok=>{if(ok)cCo++;d.appendChild(el('div','picked','→ '+s.choices[s.ans]));fbShow($('c-fb'),ok,s.choices[s.ans],s.explain,X(s),'');cStI++;$('c-nxt').style.display='block';});return;}}
+function cRes(){finish('c',cCo,cTo);showSub('conv','c-result');}
+/* ===== 読解（訳はボタンで表示） ===== */
+function rStart(idx){rI=idx;rQI=0;rS=0;const rd=RD[idx];$('r-title').textContent=rd.title;$('r-title').className='badge '+rd.badge;$('r-doc-title').textContent=rd.docTitle;$('r-text').textContent=rd.text;
+ const t=$('r-tools');t.innerHTML='';const s=el('button','btn','▶ 全文を読み上げる');s.onclick=()=>speak(rd.text.replace(/[〇【】]/g,' '),s,'ja-JP');t.appendChild(s);
+ const box=$('r-trans');box.style.display='none';box.textContent=rd.ne;
+ if(LG==='ne'){const b=el('button','btn',U().show);b.onclick=()=>{const o=box.style.display==='none';box.style.display=o?'block':'none';b.textContent=o?U().hide:U().show;};t.appendChild(b);}
+ $('r-nxt').style.display='none';$('r-done').style.display='none';showSub('reading','r-quiz');rRQ();}
+function rRQ(){const rd=RD[rI],q=rd.questions[rQI];$('r-bar').style.width=Math.round((rQI+1)/rd.questions.length*100)+'%';const qs=$('r-qs');qs.innerHTML='';const p=el('div','qbox','Q'+(rQI+1)+': '+q.q);if(M(q))p.appendChild(tr(M(q),'tr-in'));qs.appendChild(p);const g=el('div','choices');qs.appendChild(g);const fb=el('div','fb');qs.appendChild(fb);
+ mkChoices(g,q.choices,q.choices[q.ans],'choice',ok=>{if(ok)rS++;fbShow(fb,ok,q.choices[q.ans],q.explain,X(q),'');$(rQI<rd.questions.length-1?'r-nxt':'r-done').style.display='block';});}
+function rResult(){finish('r',rS,RD[rI].questions.length);showSub('reading','r-result');}
+/* ===== 模擬試験 ===== */
+function mStart(){const uniq=a=>{const s=new Set();return a.filter(w=>!s.has(w.jp)&&s.add(w.jp));};const aV=uniq(Object.values(VD).flat());sh(aV);const aG=Object.values(GD).flat();sh(aG);
+ mQs=[...aV.slice(0,8).map(w=>({_type:'vocab',_w:w})),...aG.slice(0,8).map(g=>({_type:'grammar',_g:g})),...RD.map(rd=>({...rd.questions[Math.floor(Math.random()*rd.questions.length)],_type:'reading',_rd:rd}))];sh(mQs);mI=mS=mVS=mGS=mRS=mVT=mGT=mRT=0;showSub('mock','m-quiz');mR();}
+function mR(){const it=mQs[mI];$('m-bar').style.width=Math.round((mI+1)/mQs.length*100)+'%';$('m-prog').textContent=(mI+1)+'/'+mQs.length;$('m-fb').style.display='none';$('m-nxt').style.display='none';
+ const T=$('m-qtype'),q=$('m-q'),m=$('m-uz'),x=$('m-ex'),h=$('m-hint'),B=$('m-choices');q.innerHTML='';m.innerHTML='';x.innerHTML='';h.textContent='';
+ const done=(k,ans,jp,ne,say)=>ok=>{if(ok){mS++;if(k==='v')mVS++;else if(k==='g')mGS++;else mRS++;}fbShow($('m-fb'),ok,ans,jp,ne,say);$('m-nxt').style.display='block';};
+ if(it._type==='vocab'){const w=it._w;mVT++;T.textContent='語彙';T.className='badge badge-blue';h.textContent=U().m1;q.appendChild(document.createTextNode(w.jp+'（'+w.read+'）'));q.appendChild(mkSpk(w.jp,'ja-JP'));x.textContent=w.ex;const p=Object.values(VD).flat().filter(v=>M(v)!==M(w));sh(p);const o=[M(w)];p.forEach(v=>{if(o.length<4&&!o.includes(M(v)))o.push(M(v));});mkChoices(B,o,M(w),'choice',done('v',M(w),w.jp+' = '+M(w),X(w),''));}
+ else if(it._type==='grammar'){const g=it._g;mGT++;T.textContent='文法';T.className='badge badge-gray';h.textContent=g.hint;q.textContent=g.q;mkChoices(B,g.choices,g.ans,'choice',done('g',g.ans,g.ex,X(g),g.q.indexOf('___')>=0?fillIn(g.q,g.ans):''));}
+ else{mRT++;T.textContent='読解';T.className='badge badge-green';q.textContent=it.q;const d=el('details','mdoc');d.open=true;d.appendChild(el('summary','',it._rd.docTitle));d.appendChild(el('div','doc-text',it._rd.text));x.appendChild(d);mkChoices(B,it.choices,it.choices[it.ans],'choice',done('r',it.choices[it.ans],it.explain,X(it),''));}}
+function mRes(){finish('m',mS,mQs.length);$('m-breakdown').textContent='語彙: '+mVS+'/'+mVT+'　文法: '+mGS+'/'+mGT+'　読解: '+mRS+'/'+mRT;showSub('mock','m-result');}
+applyUI();
+
+</script>
+</body>
+</html>
