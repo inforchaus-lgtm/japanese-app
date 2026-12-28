@@ -51,5 +51,5 @@ $('pa').onsubmit=async e=>{e.preventDefault();const m=$('mail').value.trim();err
 $('pb').onsubmit=async e=>{e.preventDefault();const c=$('code').value.toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.length!==8){err[1]='code';show();$('code').focus();return}
  let d=S.get('rc-dev');if(!d){d=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,'0')).join('');S.set('rc-dev',d)}
  const r=await run($('pb'),1,{act:'open',code:c,dev:d},'open');if(r.ok){S.set('rc-code',c);try{sessionStorage.setItem('rc-k',r.key)}catch{}location.href='kyokasho.html'}};
-$('demo').hidden=!!API;const s=S.get('rc-lang');if(L[s])g=s;$('lg').value=g;const c=S.get('rc-code');if(c)$('code').value=c;draw();tab(location.hash==='#open'||c?1:0)}
+$('demo').hidden=!!API;const s=new URLSearchParams(location.search).get('l')||S.get('rc-lang');if(L[s]){g=s;S.set('rc-lang',s)}$('lg').value=g;const c=S.get('rc-code');if(c)$('code').value=c;draw();tab(location.hash==='#open'||c?1:0)}
 </script></body></html>
